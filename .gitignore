@@ -1,0 +1,12 @@
+# Lean / Lake build outputs
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+
+# Rust / Cargo build outputs
+rust-harness/target/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

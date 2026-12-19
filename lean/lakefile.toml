@@ -1,0 +1,6 @@
+name = "L4VirtioVerify"
+version = "0.1.0"
+defaultTargets = ["L4VirtioVerify"]
+
+[[lean_lib]]
+name = "L4VirtioVerify"
