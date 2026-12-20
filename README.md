@@ -4,6 +4,14 @@ Constructive Lean 4.36.0 proofs and a zero-unsafe Rust adversarial harness for t
 
 In an L4Re VirtIO service such as Kernkonzept's virtual network switch, each guest client controls its own descriptor table and available ring inside shared dataspace memory, while the trusted host translates descriptor buffers into host virtual addresses and forwards packets across ports. This repository models that host-side boundary and proves wrapping ring safety, bounded acyclic descriptor-chain traversal, overflow-safe DMA containment, snapshot-once TOCTOU invariance, and cross-client non-interference.
 
+## Quickstart
+
+```bash
+cd lean && lake build
+lake env lean L4VirtioVerify/AxiomCheck.lean
+cd ../rust-harness && cargo test
+```
+
 ## Inspected Upstream L4Re Source Files
 
 The formal model mirrors the structures, wrapping arithmetic, and dataspace bounds checks in Kernkonzept's open-source repositories:
@@ -54,6 +62,11 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 cargo run
 ```
+
+## Scope and Limits
+
+- Models the host-side split-virtqueue descriptor validation, `u16` ring index arithmetic, and `Driver_mem_region_t` DMA translation boundary in pure functional Lean 4 and safe Rust.
+- Packed virtqueues (`VIRTIO_F_RING_PACKED`), indirect descriptor tables (`VIRTIO_RING_F_INDIRECT_DESC` expansion), hardware IOMMU page tables, and weak-memory barrier placement in C++ (`std::atomic_thread_fence`) are outside this formalization.
 
 ## License
 
