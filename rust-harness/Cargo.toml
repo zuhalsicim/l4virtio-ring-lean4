@@ -1,6 +1,6 @@
 [package]
 name = "l4virtio-ring-harness"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 license = "MIT"
 description = "Zero-unsafe reference validator and adversarial differential harness mirroring L4VirtioVerify Lean 4 proofs"
